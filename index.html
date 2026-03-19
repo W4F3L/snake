@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Snejku</title>
+</head>
+<body>
+    <div id="modal">
+        <div id="modal-content">
+            <div id="grafika">
+                <div id="grafika-gora">
+                    <div id="last-score">
+                        <img src="images/apple.png" width="40px" height="40px">
+                        <h2>0</h2>
+                    </div>
+                    <div id="best-score">
+                        <img src="images/trophy.png" width="40px" height="40px">
+                        <h2>0</h2>
+                    </div>
+                </div>
+                <div id="grafika-dol">
+                    <canvas id="modal-snake"></canvas>
+                </div>
+            </div>
+
+            <div id="settings-panel" class="settings-panel hidden">
+                <div id="settings-panel-nav">
+                    <h2>Ustawienia</h2>
+                </div>
+                <div id="wielkosc" class="setting-choice">
+                    <input type="radio" name="size" id="size1" value="normal" checked>
+                    <label for="size1">
+                        <img src="./images/grid.png" class="choice">
+                    </label>
+
+                    <input type="radio" name="size" id="size2" value="small">
+                    <label for="size2">
+                        <img src="./images/grid.png" class="choice" style="width: 20px;">
+                    </label>
+
+                    <input type="radio" name="size" id="size3" value="big">
+                    <label for="size3">
+                        <img src="./images/grid.png" class="choice" style="width: 40px;">
+                    </label>
+                </div>
+                <div class="setting-group">
+                    <label>Trudność:</label>
+                    <div id="trudnosc" class="setting-choice">
+                        <input type="radio" name="difficulty" value="normal" id="diff1" checked>
+                        <label for="diff1">
+                            <img src="./images/anaconda.png" class="choice">
+                        </label>
+
+                        <input type="radio" name="difficulty" value="small" id="diff2">
+                        <label for="diff2">
+                            <img src="./images/turtle.png" class="choice">
+                        </label>
+
+                        <input type="radio" name="difficulty" value="big" id="diff3">
+                        <label for="diff3">
+                            <img src="./images/rabbit.png" class="choice">
+                        </label>
+                    </div>
+                </div>
+                <div class="setting-group color-group">
+                    <label>kolor węża:</label>
+                    <input type="color" name="snake-color" id="snake-color">
+                </div>
+                <div class="setting-group color-group">
+                    <label>motyw:</label>
+                    <input type="color" name="background-color" id="background-color">
+                </div>
+                <div class="setting-group">
+                    <div class="toggle-group">
+                        <span>Dźwięki efektów</span>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="sfx-toggle" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+                
+                <button id="save-settings" class="save-btn">Zapisz</button>
+                <button id="cancel-settings" class="cancel-btn">Anuluj</button>
+            </div>
+
+            <div id="graj" class="modal-button">
+                <img src="images/arrow.png">
+                <h3>Zagraj</h3>
+            </div>
+            <div id="settings-icon" class="modal-button">
+                <img src="images/settings.png" width="40px" height="40px">
+                <h3>Ustawienia</h3>
+            </div>
+            <div id="resetuj" class="modal-button hidden" style="display: none;">
+                <img src="images/return.png">
+                <h3>Resetuj</h3>
+            </div>
+            <div id="wyzwanie" class="modal-button">
+                <img src="images/calendar.png">
+                <h3>Codzienne wyzwanie</h3>
+            </div>
+        </div>
+    </div>
+    
+    <main>
+        <div id="gra">
+            <div id="gra-content">
+                <nav>
+                    <div style="display:flex;flex-direction: row;margin-left:10px;">
+                        <img src="./images/apple.png" alt="score" style="width:40px;">
+                        <h4 id="score" style="font-size: 200%;">0</h4>
+                    </div>
+                    <div style="margin-right: 10px;">
+                        <img src="./images/close.png" alt="close" style="width:40px;">
+                    </div>
+                </nav>
+                <div id="plansza"></div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
