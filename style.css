@@ -270,9 +270,36 @@ nav {
 
 #plansza {
     flex: 1;
+    display: grid;
+    gap: 2px;
     background: rgb(192, 250, 105);
     width: 97.5%;
     margin-bottom: 1%;
+    overflow: hidden;
+}
+
+#plansza .cell {
+    background: rgba(255, 255, 255, 0.4);
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+#plansza .cell.snake {
+    background-color: #00FFFF;
+}
+
+#plansza .cell.apple {
+    background-color: transparent;
+    background-image: none;
+}
+
+#plansza .cell.apple img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    background: transparent;
 }
 
 .color-group{
